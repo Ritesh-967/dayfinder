@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day of the Week Finder</title>
+    
+    <style>
+        /* CSS for Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f7f9;
+            color: #333;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box; /* Important for padding/width calculation */
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2196F3;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            min-height: 20px; /* Ensure space even when empty */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🗓️ Find the Day of the Week</h1>
+        
+        <input type="date" id="dateInput" aria-label="Select a date">
+        
+        <button onclick="findDay()">Get Day</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        /* JavaScript for Logic */
+        
+        /**
+         * Finds the day of the week for the selected date and displays it.
+         */
+        function findDay() {
+            // Get the value (date string) from the input field
+            const dateString = document.getElementById('dateInput').value;
+            const resultElement = document.getElementById('result');
+            
+            // Basic validation: Check if a date has been selected
+            if (!dateString) {
+                resultElement.textContent = "Please select a date first.";
+                resultElement.style.color = '#f44336'; // Red color for error
+                return;
+            }
+
+            // 1. Create a Date object from the date string
+            // JavaScript's built-in Date object handles all the heavy lifting
+            const selectedDate = new Date(dateString);
+            
+            // 2. Check if the date is valid (e.g., handles invalid inputs gracefully)
+            if (isNaN(selectedDate.getTime())) {
+                resultElement.textContent = "Invalid date selected.";
+                resultElement.style.color = '#f44336';
+                return;
+            }
+
+            // 3. Get the day of the week using toLocaleDateString()
+            // 'en-US' specifies the locale, and { weekday: 'long' } formats it as the full day name (e.g., "Monday")
+            const dayOfWeek = selectedDate.toLocaleDateString('en-US', {
+                weekday: 'long'
+            });
+            
+            // 4. Display the result
+            resultElement.textContent = dayOfWeek;
+            resultElement.style.color = '#2196F3'; // Blue color for success
+        }
+    </script>
+</body>
+</html>
